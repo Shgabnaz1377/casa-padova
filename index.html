@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Padova house hunt</title>
+<meta name="description" content="Shabnaz Ghaffari and Massimiliano Bertin are looking for a furnished 2-bedroom flat in Padova from 15 February 2027.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#eef1f4);--mut:light-dark(#6b757e,#8f9ba6);--line:light-dark(#eceff2,#232a31);--y:#ffd84a}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;margin:0}
+main{max-width:640px;margin:0 auto;padding:32px max(5vw,16px)}
+h1{font-size:32px;line-height:1.05;margin:0;font-weight:800}
+.meta{color:var(--mut);font-size:14px;margin:6px 0 24px}
+.meta b{background:var(--y);color:#101418;padding:0 6px;border-radius:4px}
+#st{font-size:14px;color:var(--mut);border-bottom:1px solid var(--line);padding-bottom:12px}
+ul{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:16px 0;border-bottom:1px solid var(--line)}
+li a{color:var(--ink);font-weight:800;text-decoration:none;font-size:17px}
+li a:hover{text-decoration:underline}
+.p{font-weight:800;font-size:17px;text-align:right}
+.p.over{color:light-dark(#b25a00,#ffb35c)}
+.d{color:var(--mut);font-size:14px;grid-column:1/-1}
+.n{font-size:12px;font-weight:800;background:var(--y);color:#101418;border-radius:4px;padding:0 5px;margin-left:6px;vertical-align:2px}
+footer{color:var(--mut);font-size:13px;margin-top:24px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Padova house hunt</h1>
+  <p class="meta"><b id="days">–</b> days to 15 Feb · furnished · 2 bed · ≤ 800 € · cat</p>
+  <div id="st">Loading…</div>
+  <ul id="list"></ul>
+  <footer>Shabnaz Ghaffari &amp; Massimiliano Bertin — working couple with one cat, looking for a long-term rental in Padova from 15 February 2027.</footer>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safe=u=>/^https:\/\//.test(String(u||""))?String(u):"#";
+const t=new Date(),today=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");
+$("days").textContent=Math.max(0,Math.ceil((new Date(2027,1,15)-new Date(t.getFullYear(),t.getMonth(),t.getDate()))/864e5));
+fetch("listings.json?"+Date.now()).then(r=>r.json()).then(j=>{
+  $("st").textContent="Checked "+(j.checked||"")+" · "+(j.summary||"");
+  const v=(j.listings||[]).filter(i=>i.status!=="gone").sort((a,b)=>String(b.found).localeCompare(String(a.found))||(a.total-b.total));
+  $("list").innerHTML=v.length?v.map(i=>`<li><a href="${esc(safe(i.url))}" target="_blank" rel="noopener">${esc(i.zone)}${i.found===today?'<span class="n">new</span>':""}</a><span class="p${+i.total>800?" over":""}">${i.total?esc(i.total)+" €":"?"}</span><span class="d">${[i.m2&&i.m2+" m²",i.baths&&i.baths+" bath",i.cat&&"cat: "+i.cat,i.available&&"from "+i.available,i.contact,i.note].filter(Boolean).map(esc).join(" · ")}</span></li>`).join(""):'<li class="d">No matching listings yet.</li>';
+}).catch(()=>{$("st").textContent="Couldn't load the list."});
+}
+</script>
+</body>
+</html>
