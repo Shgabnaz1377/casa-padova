@@ -70,7 +70,7 @@ function msg(l){
   const q=[];
   if(l.cat!=="ok")q.push("il gatto è ammesso?");
   if(l.fees==null)q.push("a quanto ammontano le spese condominiali?");
-  if(!/immediat|subito|febbraio|marzo/i.test(l.available||""))q.push("da quando è disponibile?");
+  if(!/immediat|subito|now|libero|febbraio|marzo/i.test(l.available||""))q.push("da quando è disponibile?");
   q.push("quando sarebbe possibile visitarlo?");
   return `Buongiorno,
 ho visto il vostro annuncio: ${l.zone}, ${l.rent||l.total} €/mese
