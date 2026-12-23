@@ -1,7 +1,7 @@
 name: Daily house check
 on:
   schedule:
-    - cron: "41 17 * * *"   # 18:41 Rome (winter)
+    - cron: "41 */3 * * *"   # every 3 hours
   workflow_dispatch:
 permissions:
   contents: write
