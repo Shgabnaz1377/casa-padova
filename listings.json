@@ -1,6 +1,6 @@
 {
-  "checked": "23 Dec 15:19",
-  "summary": "8 new · mioaffitto 150 seen, 12 opened, immobiliare blocked",
+  "checked": "23 Dec 17:47",
+  "summary": "1 new · mioaffitto 150 seen, 6 opened, immobiliare blocked",
   "listings": [
     {
       "id": "immobiliare-135648443",
@@ -280,6 +280,33 @@
         "in ideal budget",
         "free in time",
         "2 bedrooms",
+        "parking",
+        "fees unknown"
+      ]
+    },
+    {
+      "id": "mioaffitto-8690054",
+      "zone": "Padova – Arcella - Sant'Antonino – Via Lorenzo Perosi",
+      "total": 800,
+      "rent": 800,
+      "fees": null,
+      "m2": 56,
+      "beds": 1,
+      "baths": 1,
+      "furnished": "full",
+      "cat": "ask",
+      "available": "Disponibilità Immediata",
+      "contact": "Studioruzza",
+      "phone": "",
+      "desc": "Padova_Zona tribunale affittasi bilocale di recente ristrutturazione posto al piano terra di ca. 56 mq così composto: soggiorno con angolo cottura, camera matrimoniale, bagno con box doccia. Tutti gli spazi sono completi di arredo. L'appartamento è dotato di doppio accesso con piccolo giardino privato che da su Via Perosi, abbiamo un secondo spazio con posto bici scooter. Possibilità di uno due posti auto nel giardino condominiale chiuso con cancello automatico e telecomando (quota a parte). Tutte le utenze sono autonome (riscaldamento, acqua, energia, tari) a carico di chi entra e non vi sono spese di condominio. Ideale per giovani coppie di lavoratori studenti che necessitano di spostarsi ",
+      "url": "https://www.mioaffitto.it/affitto_appartamento_padova/bilocale-arredato-sacro-cuore-borgomagno-san-carlo-pontevigodarzere_8690054.html",
+      "found": "2026-12-23",
+      "status": "new",
+      "source": "auto",
+      "score": 5,
+      "why": [
+        "within max",
+        "free in time",
         "parking",
         "fees unknown"
       ]
