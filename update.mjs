@@ -3,8 +3,8 @@
 import fs from "node:fs";
 const MAX = 800, MIN = 450;  // monthly rent (€); under 450 is usually a room
 const SKIP = ["immobiliare-135648443","immobiliare-134905689","immobiliare-81905556","immobiliare-135337095",
-  "mioaffitto-7837744","mioaffitto-8084632","mioaffitto-8577102","mioaffitto-8677407","mioaffitto-8658088"];
-const BAD = /no animali|non sono ammessi animali|animali non ammessi|non si accettano animali|senza animali|solo student|per student|studentess|no coppie|transitori|parzialmente arredato|arredato solo|solo (di )?cucina|non arredato|posto letto|stanza singola|camera singola in|solo aziend|foresteria|uso turistico|affitti brevi/i;
+  "mioaffitto-7837744","mioaffitto-8084632","mioaffitto-8577102","mioaffitto-8677407","mioaffitto-8658088","immobiliare-135683665","immobiliare-134351165","immobiliare-91882392","immobiliare-135226581"];
+const BAD = /no animali|non sono ammessi animali|animali non ammessi|non si accettano animali|senza animali|solo student|per student|studentess|no coppie|transitori|non arredato|posto letto|stanza singola|camera singola in|solo aziend|foresteria|uso turistico|affitti brevi/i;
 const SOUTH = /guizza|voltabarozzo|salboro|bassanello|mandria|paltana|albignasego|ponte san nicol|maser|abano|montegrotto|selvazzano|tencarola|rubano|sarmeola|crocifisso|santa rita|sant'osvaldo|chiesanuova|brusegana/i;
 const UA = { "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36", "accept-language": "it-IT,it;q=0.9" };
 
@@ -22,10 +22,14 @@ function phoneOf(t) {
 }
 function score(l) {
   let s = 0, why = [];
-  if (l.total && l.total <= 750) { s += 3; why.push("in ideal budget"); } else if (l.total && l.total <= 800) { s += 1; why.push("within max"); }
+  if (l.total) s += Math.max(0, (850 - l.total) / 25);   // cheaper ranks higher
+  if (l.total && l.total <= 750) why.push("in ideal budget"); else if (l.total && l.total <= 800) why.push("within max");
   if (SOUTH.test(l.zone + " " + (l.desc || ""))) { s += 2; why.push("Padova sud area"); }
   if (/immediat|subito|febbraio|1 marzo|01\/03|gennaio/i.test(l.available)) { s += 2; why.push("free in time"); }
   if (l.cat === "ok") { s += 3; why.push("pets allowed"); }
+  if (l.beds >= 2) { s += 3; why.push("2 bedrooms"); }
+  if (l.furnished === "partial") { s -= 2; why.push("part-furnished"); }
+  if (/privat/i.test(l.contact || "")) { s += 1; why.push("private, no agency fee"); }
   if (l.baths >= 2) { s += 1; why.push("2 bathrooms"); }
   if (/garage|box|posto auto/i.test(l.desc || "")) { s += 1; why.push("parking"); }
   if (/bidet/i.test(l.desc || "")) why.push("bidet");
@@ -74,10 +78,10 @@ async function mioaffitto() {
       if (!id || !href || !price || price > MAX || price < MIN) continue;
       if (!/arredat/i.test(title) || BAD.test(title + " " + desc)) continue;
       const twoBed = /\b(due|2) camere\b|\bbicamere\b|camera matrimoniale[^.]{0,40}(camera|cameretta|singola|doppia)/i.test(desc) || loc === 4;
-      if (!twoBed || loc < 3 || loc > 4 || (m2 && (m2 < 45 || m2 > 110))) continue;
+      if (loc < 2 || loc > 4 || (m2 && (m2 < 40 || m2 > 110))) continue;   // 1 or 2 bedrooms
       const lid = "mioaffitto-" + id;
       if (have.has(lid) || SKIP.includes(lid)) continue;
-      cands.push({ lid, price, m2, baths, href });
+      cands.push({ lid, price, m2, baths, href, beds: twoBed || loc >= 3 ? 2 : 1 });
     }
   }
   for (const c of cands.slice(0, 12)) {        // open each new candidate for the full text
@@ -86,9 +90,10 @@ async function mioaffitto() {
     if (!d) continue;
     const all = d.desc;
     if (BAD.test(all)) continue;
+    const partial = /parzialmente arredato|arredato solo|solo (la )?cucina|cucina arredata/i.test(all);
     const total = (d.price || c.price) + (d.fees || 0);
-    if (total > MAX + 50) continue;             // way over budget once fees are added
-    const l = { id: c.lid, zone: d.zone || "Padova province", total, rent: d.price || c.price, fees: d.fees, m2: c.m2, beds: 2, baths: c.baths,
+    if (total > (partial ? 750 : MAX)) continue;   // part-furnished: lower cap, furniture must be bought
+    const l = { id: c.lid, zone: d.zone || "Padova province", total, rent: d.price || c.price, fees: d.fees, m2: c.m2, beds: c.beds, baths: c.baths, furnished: partial ? "partial" : "full",
       cat: /animali (sono )?ammessi|ammessi animali|accettiamo animali|animali benvenuti|pet friendly/i.test(all) ? "ok" : "ask",
       available: d.avail || "ask", contact: d.agency || "via site", phone: phoneOf(all), desc: all.slice(0, 700), url: c.href,
       found: ymd, status: "new", source: "auto" };
