@@ -13,8 +13,21 @@ const have = new Set(data.listings.map(l => String(l.id)));
 const now = new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Rome" }));
 const ymd = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
 const status = [], fresh = [];
-const txt = s => String(s || "").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&#0?39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&euro;/g, "€").replace(/&agrave;/g, "à").replace(/&egrave;/g, "è").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+// Read a page in its real charset: mioaffitto serves ISO-8859-1, and r.text() always assumes UTF-8 (à became �)
+async function page(r) {
+  const buf = new Uint8Array(await r.arrayBuffer());
+  const head = new TextDecoder("latin1").decode(buf.subarray(0, 4096));
+  let cs = ((r.headers.get("content-type") || "").match(/charset=["']?([\w-]+)/i) || head.match(/<meta[^>]+charset=["']?([\w-]+)/i) || [])[1] || "utf-8";
+  let out;
+  try { out = new TextDecoder(cs.toLowerCase()).decode(buf); } catch { out = new TextDecoder("utf-8").decode(buf); }
+  if (out.includes("\uFFFD")) out = new TextDecoder("windows-1252").decode(buf);   // wrong/missing charset label
+  return out;
+}
+const ENT = { agrave: "à", aacute: "á", egrave: "è", eacute: "é", igrave: "ì", iacute: "í", ograve: "ò", oacute: "ó", ugrave: "ù", uacute: "ú", Agrave: "À", Egrave: "È", Eacute: "É", Igrave: "Ì", Ograve: "Ò", Ugrave: "Ù", deg: "°", sup2: "²", rsquo: "’", lsquo: "‘", ldquo: "“", rdquo: "”", laquo: "«", raquo: "»", hellip: "…", ndash: "–", mdash: "—" };
+const ent = s => s.replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d)).replace(/&([a-z0-9]+);/gi, (m, n) => ENT[n] || m);
+const BROKEN = l => ["available", "desc", "zone", "contact"].some(k => String(l[k] || "").includes("\uFFFD"));
+const txt = s => ent(String(s || "").replace(/<[^>]+>/g, " ")).replace(/&nbsp;/g, " ").replace(/&#0?39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&euro;/g, "€").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
 
 function phoneOf(t) {
   const m = String(t).match(/(?:\+39[\s.]?)?\b(3\d{2})[\s.]?(\d{3})[\s.]?(\d{3,4})\b|(?:\+39[\s.]?)?\b(0\d{1,3})[\s.]?(\d{5,8})\b/);
@@ -42,7 +55,7 @@ async function detail(url) {
   const r = await fetch(url, { headers: UA, redirect: "manual" });
   if (r.status === 404 || r.status === 410 || (r.status >= 300 && r.status < 400)) return null;
   if (!r.ok) throw new Error(String(r.status));
-  const h = await r.text();
+  const h = await page(r);
   if (!/priceBlock/.test(h)) return null;
   const desc = txt(h.match(/<meta name="description" content="([^"]*)"/)?.[1]);
   const body = txt(h.match(/<span id="description"[^>]*>([\s\S]{0,8000}?)<\/span>/)?.[1]) || desc;
@@ -63,7 +76,7 @@ async function mioaffitto() {
     const url = p === 1 ? "https://www.mioaffitto.it/appartamenti-affittasi-padova-61-3-0.html" : "https://www.mioaffitto.it/appartamenti-affittasi-padova_61_3/" + p;
     const r = await fetch(url, { headers: UA });
     if (!r.ok) { if (p === 1) throw new Error(String(r.status)); break; }
-    const cards = (await r.text()).split(/<li\s+id="property-/).slice(1);
+    const cards = (await page(r)).split(/<li\s+id="property-/).slice(1);
     if (!cards.length) break;
     for (const c of cards) {
       seen++;
@@ -106,9 +119,18 @@ async function mioaffitto() {
 // Re-check the auto-found listings so rented/removed ones disappear
 async function recheck() {
   let gone = 0;
-  for (const l of data.listings.filter(l => l.status !== "gone" && /mioaffitto\.it/.test(l.url)).slice(0, 25)) {
+  for (const l of data.listings.filter(l => l.status !== "gone" && /mioaffitto\.it/.test(l.url)).sort((a, b) => BROKEN(b) - BROKEN(a)).slice(0, 25)) {
     await sleep(1200);
-    try { const d = await detail(l.url); if (!d) { l.status = "gone"; l.gone = ymd; gone++; } } catch {}
+    try {
+      const d = await detail(l.url);
+      if (!d) { l.status = "gone"; l.gone = ymd; gone++; }
+      else if (BROKEN(l)) {   // re-read text saved before the charset fix
+        if (d.desc) l.desc = d.desc.slice(0, 700);
+        if (d.avail) l.available = d.avail;
+        if (d.zone) l.zone = d.zone;
+        if (d.agency) l.contact = d.agency;
+      }
+    } catch {}
   }
   return gone ? gone + " removed" : "";
 }
