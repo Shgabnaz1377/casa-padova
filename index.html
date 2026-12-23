@@ -44,7 +44,7 @@ footer{color:var(--mut);font-size:13px;margin-top:28px}
 <body>
 <main>
   <h1>Padova house hunt</h1>
-  <p class="meta"><b id="days">–</b> days to 15 Feb · furnished · 2 bed · ≤ 800 € · cat</p>
+  <p class="meta"><b id="days">–</b> days to 15 Feb · 1–2 bed · furnished ≤ 800 € · part-furnished ≤ 750 € · cat</p>
   <div id="st"><span id="chk">Loading…</span><button class="link" id="showall">Show hidden</button></div>
   <ul id="list"></ul>
   <details id="me"><summary>Message settings</summary>
@@ -62,26 +62,27 @@ const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}
 const t=new Date(),today=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");
 $("days").textContent=Math.max(0,Math.ceil((new Date(2027,1,15)-new Date(t.getFullYear(),t.getMonth(),t.getDate()))/864e5));
 let mark=ls.get("hh-mark",{}),all=[],showAll=false;
-const me=ls.get("hh-me",{sig:"Shabnaz e Massimiliano",tel:""});
+const me=ls.get("hh-me2",{sig:"Massimiliano Bertin",tel:""});
 $("sig").value=me.sig;$("tel").value=me.tel;
-for(const k of["sig","tel"])$(k).oninput=()=>{me[k]=$(k).value;ls.set("hh-me",me);render()};
+for(const k of["sig","tel"])$(k).oninput=()=>{me[k]=$(k).value;ls.set("hh-me2",me);render()};
 
 function msg(l){
   const q=[];
   if(l.cat!=="ok")q.push("il gatto è ammesso?");
   if(l.fees==null)q.push("a quanto ammontano le spese condominiali?");
   if(!/immediat|subito|now|libero|febbraio|marzo/i.test(l.available||""))q.push("da quando è disponibile?");
+  if(l.furnished==="partial")q.push("cosa è incluso nell'arredamento? Sarebbe possibile arredarlo?");
   q.push("quando sarebbe possibile visitarlo?");
   return `Buongiorno,
 ho visto il vostro annuncio: ${l.zone}, ${l.rent||l.total} €/mese
 ${l.url}
 
-Siamo una coppia, Shabnaz Ghaffari e Massimiliano Bertin, entrambi lavoratori dipendenti, senza figli, con un gatto di casa tranquillo. Cerchiamo un contratto a lungo termine con ingresso dal 15 febbraio 2027 (al più tardi 1 marzo). Possiamo inviare subito buste paga e documenti.
+mi chiamo Massimiliano Bertin. Io e la mia compagna Shabnaz Ghaffari siamo entrambi lavoratori dipendenti, senza figli, con un gatto di casa tranquillo. Cerchiamo un contratto a lungo termine con ingresso dal 15 febbraio 2027 (al più tardi 1 marzo). Possiamo inviare subito buste paga e documenti.
 
 Vorremmo sapere: ${q.join(" ")}
 
 Grazie mille,
-${me.sig||"Shabnaz e Massimiliano"}${me.tel?"\n"+me.tel:""}`;
+${me.sig||"Massimiliano Bertin"}${me.tel?"\n"+me.tel:""}`;
 }
 function render(){
   const v=all.filter(l=>l.status!=="gone"&&(showAll||mark[l.id]!=="no"))
@@ -89,10 +90,12 @@ function render(){
   $("list").innerHTML=v.length?v.map(l=>{
     const m=msg(l),tel=String(l.phone||"").replace(/\D/g,""),mobile=/^3\d{8,9}$/.test(tel),st=mark[l.id];
     const tags=[l.found===today?'<span class="tag n">new today</span>':"",
-      l.total>800?'<span class="tag w">over budget</span>':l.total>750?'<span class="tag w">above ideal</span>':"",
+      l.total>(l.furnished==="partial"?750:800)?'<span class="tag w">over budget</span>':l.total>750?'<span class="tag w">above ideal</span>':"",
+      +l.beds===1?'<span class="tag w">1 bedroom</span>':"",
+      l.furnished==="partial"?'<span class="tag w">part-furnished</span>':"",
       l.fees==null?'<span class="tag w">fees unknown</span>':"",
       l.cat==="ok"?'<span class="tag">pets allowed</span>':'<span class="tag w">ask about cat</span>',
-      ...(l.why||[]).filter(w=>!/budget|max|fees|pets/.test(w)).map(w=>`<span class="tag">${esc(w)}</span>`),
+      ...(l.why||[]).filter(w=>!/budget|max|fees|pets|part-furnished/.test(w)).map(w=>`<span class="tag">${esc(w)}</span>`),
       st==="sent"?'<span class="tag n">messaged</span>':""].join("");
     return `<li class="card${st?" done":""}">
       <div class="top"><span class="zone">${esc(l.zone)}</span><span class="p${l.total>800?" over":""}">${l.total?esc(l.total)+" €":"?"}</span></div>
