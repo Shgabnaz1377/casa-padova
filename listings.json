@@ -22,6 +22,54 @@
       "why": [
         "2 bathrooms"
       ]
+    },
+    {
+      "id": "immobiliare-135683665",
+      "zone": "Voltabarozzo – Via Piovese",
+      "total": 640,
+      "rent": 640,
+      "fees": 0,
+      "m2": 64,
+      "beds": 1,
+      "baths": 1,
+      "furnished": "full",
+      "cat": "ask",
+      "available": "ask",
+      "contact": "ACCORDARE Immobiliare",
+      "phone": "",
+      "note": "no condo fees, parking, terrace, energy G",
+      "url": "https://www.immobiliare.it/annunci/135683665/",
+      "found": "2026-12-23",
+      "status": "new",
+      "score": 10.4,
+      "why": [
+        "in ideal budget",
+        "Padova sud area"
+      ]
+    },
+    {
+      "id": "immobiliare-134351165",
+      "zone": "Montà – Via Montà 108",
+      "total": 715,
+      "rent": 575,
+      "fees": 140,
+      "m2": 55,
+      "beds": 1,
+      "baths": 1,
+      "furnished": "full",
+      "cat": "ask",
+      "available": "ask",
+      "contact": "private owner",
+      "phone": "",
+      "note": "garage, terrace, lift; updated 16 Nov, ask if still free",
+      "url": "https://www.immobiliare.it/annunci/134351165/",
+      "found": "2026-12-23",
+      "status": "new",
+      "score": 6.4,
+      "why": [
+        "in ideal budget",
+        "private, no agency fee"
+      ]
     }
   ]
 }
