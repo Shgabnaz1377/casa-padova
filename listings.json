@@ -1,6 +1,6 @@
 {
-  "checked": "23 Dec 21:53",
-  "summary": "nothing new · mioaffitto 150 seen, 5 opened, immobiliare blocked",
+  "checked": "24 Dec 02:53",
+  "summary": "nothing new · mioaffitto 150 seen, 5 opened, 1 removed, immobiliare blocked",
   "listings": [
     {
       "id": "immobiliare-135648443",
@@ -167,14 +167,15 @@
       "desc": "Proponiamo in affitto un accogliente appartamento bilocale al piano terra situato nel cuore di Ospedaletto Euganeo, ideale per chi cerca comfort e praticità in una zona tranquilla ma ben servita. L'immobile si presenta completamente arredato con gusto moderno: la cucina open space è dotata di elettrodomestici (forno, piano cottura a gas), mobili colorati e ampi pensili che garantiscono spazio contenitivo. La zona giorno comprende anche un comodo divano, perfetto per momenti di relax o convivialità. Il tavolo da pranzo centrale valorizza l'ambiente rendendolo luminoso grazie alla porta finestra che dà accesso ad un terrazzo esterno esclusivo. Proseguendo troverai un corridoio che ti accompagn",
       "url": "https://www.mioaffitto.it/affitto_appartamento_ospedaletto-euganeo/appartamento-arredato-con-terrazzo-centro_8685645.html",
       "found": "2026-12-23",
-      "status": "new",
+      "status": "gone",
       "source": "auto",
       "score": 14,
       "why": [
         "in ideal budget",
         "free in time",
         "fees unknown"
-      ]
+      ],
+      "gone": "2026-12-24"
     },
     {
       "id": "mioaffitto-8703019",
