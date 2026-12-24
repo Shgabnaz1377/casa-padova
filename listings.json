@@ -1,6 +1,6 @@
 {
-  "checked": "24 Dec 11:54",
-  "summary": "1 new · mioaffitto 150 seen, 6 opened, immobiliare blocked",
+  "checked": "24 Dec 20:15",
+  "summary": "2 new · mioaffitto 150 seen, 7 opened, immobiliare blocked",
   "listings": [
     {
       "id": "immobiliare-135648443",
@@ -335,6 +335,60 @@
       "why": [
         "in ideal budget",
         "free in time",
+        "parking"
+      ]
+    },
+    {
+      "id": "mioaffitto-7842743",
+      "zone": "Monselice – Marendole – Via Motta, 1",
+      "total": 750,
+      "rent": 750,
+      "fees": null,
+      "m2": 80,
+      "beds": 2,
+      "baths": 1,
+      "furnished": "full",
+      "cat": "ask",
+      "available": "Disponibilità Immediata",
+      "contact": "Arcobaleno Consulenti Immobiliari",
+      "phone": "0429536805",
+      "desc": "Inserito in una location esclusiva, ti proponiamo un elegante appartamento al primo piano arredato. Dispone di una comoda zona living, un bagno e due camere da letto. Comuni limitrofi Solesino, Sant'elena, Monselice, Baone, Arqua Petrarca, Ospedaletto Euganeo, Saletto, Carceri. L'agenzia arcobaleno immobiliare di cui il titolare Candelli Matteo che vanta oltre dieci anni di esperienza sul campo dell'intermediazione immobiliare, svolge quotidianamente insieme ai suoi collaboratori l'attività di agente immobiliare con estrema dedizione e professionalità. Particolarmente attenti al rapporto umano, la nostra mission è di saper soddisfare le esigenze dei nostri clienti attraverso una comunicazion",
+      "url": "https://www.mioaffitto.it/affitto_appartamento_monselice/appartamento-arredato-marendole_7842743.html",
+      "found": "2026-12-24",
+      "status": "new",
+      "source": "auto",
+      "score": 9,
+      "why": [
+        "in ideal budget",
+        "free in time",
+        "2 bedrooms",
+        "fees unknown"
+      ]
+    },
+    {
+      "id": "mioaffitto-8672731",
+      "zone": "Piove Di Sacco – Via G. B. Svegliato",
+      "total": 800,
+      "rent": 750,
+      "fees": 50,
+      "m2": 76,
+      "beds": 2,
+      "baths": 1,
+      "furnished": "full",
+      "cat": "ask",
+      "available": "Disponibilità Immediata",
+      "contact": "Agenzia ai portici di Mancin Lorenzo s. A. S.",
+      "phone": "",
+      "desc": "Piove di sacco  in quartiere residenziale di recente costruzione, appartamento arredato di cucina, e camere da letto, al piano terra con giardino esclusivo di 70mq. Completo aria condizionata, zanzariere, lavatrice. Si compone di cucina-soggiorno, bagno con doccia, 2 camere, ripostiglio, garage. Possibilità di acquistare tavolo e divano dagli attuai inquilini. C. E. :b. Libero dal 01 03 2027. Euro 800 mensili incluse le spese condominiali Riferimento 633. Per le richieste di affitto abitativo compilare esclusivamente il form presente sul nostro sito nella sezione \"richiesta affitto\".  Per altre proposte visita il ns. Sito. N. B. : per motivi di privacy, l'indirizzo e il puntatore nella",
+      "url": "https://www.mioaffitto.it/affitto_appartamento_piove-di-sacco/appartamento-arredato-piove-di-sacco_8672731.html",
+      "found": "2026-12-24",
+      "status": "new",
+      "source": "auto",
+      "score": 8,
+      "why": [
+        "within max",
+        "free in time",
+        "2 bedrooms",
         "parking"
       ]
     }
