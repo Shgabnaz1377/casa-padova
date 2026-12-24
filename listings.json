@@ -1,6 +1,6 @@
 {
-  "checked": "24 Dec 02:53",
-  "summary": "nothing new · mioaffitto 150 seen, 5 opened, 1 removed, immobiliare blocked",
+  "checked": "24 Dec 11:54",
+  "summary": "1 new · mioaffitto 150 seen, 6 opened, immobiliare blocked",
   "listings": [
     {
       "id": "immobiliare-135648443",
@@ -310,6 +310,32 @@
         "free in time",
         "parking",
         "fees unknown"
+      ]
+    },
+    {
+      "id": "mioaffitto-8672061",
+      "zone": "Merlara – Centro – Via borgofuro",
+      "total": 615,
+      "rent": 600,
+      "fees": 15,
+      "m2": 60,
+      "beds": 1,
+      "baths": 1,
+      "furnished": "full",
+      "cat": "ask",
+      "available": "Disponibilità Immediata",
+      "contact": "La Casa Degli Affitti",
+      "phone": "",
+      "desc": "In un bel contesto residenziale a Merlara, proponiamo in affitto un appartamento bilocale al piano terra. L'immobile è composto da zona giorno con angolo cottura, camera matrimoniale, ripostiglio e bagno. Completa la proprietà un garage esclusivo al piano seminterrato. L'immobile verrà locato arredato di cucina, come da foto, ed è disponibile da subito! Per informazioni contattare l'agenzia obiettivo casa di Este la casa degli affitti Via Principe Umberto 31 a al numero 0429. 604299 oppure",
+      "url": "https://www.mioaffitto.it/affitto_appartamento_merlara/bilocale-arredato-centro_8672061.html",
+      "found": "2026-12-24",
+      "status": "new",
+      "source": "auto",
+      "score": 12.4,
+      "why": [
+        "in ideal budget",
+        "free in time",
+        "parking"
       ]
     }
   ]
