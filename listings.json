@@ -1,6 +1,6 @@
 {
-  "checked": "25 Dec 12:04",
-  "summary": "nothing new · mioaffitto 150 seen, 4 opened, immobiliare blocked",
+  "checked": "25 Dec 19:59",
+  "summary": "1 new · mioaffitto 150 seen, 7 opened, immobiliare blocked",
   "listings": [
     {
       "id": "immobiliare-135648443",
@@ -506,6 +506,38 @@
         "https://images.mioaffitto.it/viviendas/323/304/8672731-323304559_or.jpg",
         "https://images.mioaffitto.it/viviendas/323/304/8672731-323304560_or.jpg",
         "https://images.mioaffitto.it/viviendas/323/304/8672731-323304561_or.jpg"
+      ]
+    },
+    {
+      "id": "mioaffitto-8678187",
+      "zone": "Este – Centro Storico – Via Massimo D'Azeglio",
+      "total": 650,
+      "rent": 650,
+      "fees": null,
+      "m2": 75,
+      "beds": 1,
+      "baths": 1,
+      "furnished": "full",
+      "cat": "ask",
+      "available": "Disponibilità Immediata",
+      "contact": "Dicasa srl",
+      "phone": "3316601020",
+      "desc": "Composizione: Proponiamo in affitto appartamento ristrutturato al secondo piano composto da luminoso soggiorno, cucina separata, spaziosa camera da letto con bagno privato e cantina pertinenziale al piano terra. Caratteristiche: Serramenti doppio vetro in legno, riscaldamento autonomo, aria condizionata. Contesto: Situato nel centro storico di Este, con presenza di tutti i servizi e le comodità. Commento: Ottima soluzione per chi cerca un appartamento caratterizzato da spazi ben distribuiti, comodità e vicinanza a tutti i servizi. Per info e appuntamenti: dicasa agenzia immobiliare - cel. 3316601020 -",
+      "photos": [
+        "https://images.mioaffitto.it/viviendas/323/668/8678187-323668458_or.jpg",
+        "https://images.mioaffitto.it/viviendas/323/668/8678187-323668459_or.jpg",
+        "https://images.mioaffitto.it/viviendas/323/668/8678187-323668460_or.jpg",
+        "https://images.mioaffitto.it/viviendas/323/668/8678187-323668464_or.jpg"
+      ],
+      "url": "https://www.mioaffitto.it/affitto_appartamento_este/bilocale-arredato-centro-storico_8678187.html",
+      "found": "2026-12-25",
+      "status": "new",
+      "source": "auto",
+      "score": 10,
+      "why": [
+        "in ideal budget",
+        "free in time",
+        "fees unknown"
       ]
     }
   ]
