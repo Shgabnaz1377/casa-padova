@@ -66,7 +66,9 @@ async function detail(url) {
   const quarter = txt(h.match(/Quartiere:<\/b>([^<]*)/)?.[1]);
   const city = txt(h.match(/Comune:<\/b>([^<]*)/)?.[1]);
   const agency = txt(h.match(/class="agency-logo"[^>]*alt="([^"]{2,80})"/)?.[1] || h.match(/microsite[\s\S]{0,300}?<strong>([^<]{2,80})<\/strong>/)?.[1]);
-  return { desc: body || desc, fees, price, avail, zone: [city, quarter, street].filter(Boolean).join(" – "), agency };
+  const list = h.match(/imagesList:\s*\[([\s\S]*?)\]/)?.[1] || "";
+  const photos = [...new Set([...list.matchAll(/"(https:\/\/images\.mioaffitto\.it\/[^"]+?)_(?:\{width\}|or|no)\.jpg"/g)].map(m => m[1] + "_or.jpg"))].slice(0, 15);
+  return { desc: body || desc, fees, price, avail, zone: [city, quarter, street].filter(Boolean).join(" – "), agency, photos };
 }
 
 async function mioaffitto() {
@@ -108,7 +110,7 @@ async function mioaffitto() {
     if (total > (partial ? 750 : MAX)) continue;   // part-furnished: lower cap, furniture must be bought
     const l = { id: c.lid, zone: d.zone || "Padova province", total, rent: d.price || c.price, fees: d.fees, m2: c.m2, beds: c.beds, baths: c.baths, furnished: partial ? "partial" : "full",
       cat: /animali (sono )?ammessi|ammessi animali|accettiamo animali|animali benvenuti|pet friendly/i.test(all) ? "ok" : "ask",
-      available: d.avail || "ask", contact: d.agency || "via site", phone: phoneOf(all), desc: all.slice(0, 700), url: c.href,
+      available: d.avail || "ask", contact: d.agency || "via site", phone: phoneOf(all), desc: all.slice(0, 1500), photos: d.photos, url: c.href,
       found: ymd, status: "new", source: "auto" };
     if (total > MAX) l.over = true;
     data.listings.push(l); have.add(l.id); fresh.push(l);
@@ -119,12 +121,16 @@ async function mioaffitto() {
 // Re-check the auto-found listings so rented/removed ones disappear
 async function recheck() {
   let gone = 0;
-  for (const l of data.listings.filter(l => l.status !== "gone" && /mioaffitto\.it/.test(l.url)).sort((a, b) => BROKEN(b) - BROKEN(a)).slice(0, 25)) {
+  for (const l of data.listings.filter(l => l.status !== "gone" && /mioaffitto\.it/.test(l.url)).sort((a, b) => (BROKEN(b) + !b.photos?.length) - (BROKEN(a) + !a.photos?.length)).slice(0, 25)) {
     await sleep(1200);
     try {
       const d = await detail(l.url);
       if (!d) { l.status = "gone"; l.gone = ymd; gone++; }
-      else if (BROKEN(l)) {   // re-read text saved before the charset fix
+      else {
+        if (d.photos?.length) l.photos = d.photos;
+        if (d.desc && d.desc.length > (l.desc || "").length) l.desc = d.desc.slice(0, 1500);
+      }
+      if (d && BROKEN(l)) {   // re-read text saved before the charset fix
         if (d.desc) l.desc = d.desc.slice(0, 700);
         if (d.avail) l.available = d.avail;
         if (d.zone) l.zone = d.zone;
