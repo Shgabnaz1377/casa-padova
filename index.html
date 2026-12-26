@@ -93,19 +93,19 @@ const T={
 en:{title:"Casa Padova",rules:"days to 15 Feb · 1–2 bed · furnished ≤ 800 €",checked:"checked",showHidden:"Show hidden flats",hideNo:"Hide not-for-us",settings:"Message settings",signed:"Signed by",phone:"Your phone (added to messages)",
  foot:"Checked automatically every 3 hours. Messages to landlords are in Italian.",empty:"No matching flats right now. New ones appear here by themselves.",loadErr:"Couldn't load the list.",loading:"Loading…",
  open:"Open listing",call:"Call",copy:"Copy message",copied:"Copied ✓",msgBtn:"Message",markSent:"Mark as messaged",notUs:"Not for us",more:"Details and message",msgTitle:"Message (Italian)",desc:"Description",noPic:"No photos on this listing",
- rent:"rent",fees:"fees",bath:"bath",m2:"m²",bed1:"1 bedroom",bed2:"2 bedrooms",from:"from",newToday:"new",over:"over budget",above:"above ideal",feesUnknown:"fees unknown",pets:"pets allowed",askCat:"ask about cat",part:"part-furnished",sent:"messaged",
+ rent:"rent",fees:"fees",bath:"bath",m2:"m²",bed1:"1 bedroom",bed2:"2 bedrooms",from:"from",newToday:"new",over:"over budget",above:"above ideal",feesUnknown:"fees unknown",pets:"pets allowed",askCat:"ask about cat",part:"part-furnished",sent:"messaged",emailed:"emailed",replied:"replied",
  why:{"Padova sud area":"Padova sud","free in time":"free in time","2 bathrooms":"2 bathrooms","parking":"parking","private, no agency fee":"no agency fee"},
  tip:"Install on iPhone: tap Share ⬆︎ below, then “Add to Home Screen”."},
 fa:{title:"خانه‌ی پادووا",rules:"روز تا ۱۵ فوریه · ۱–۲ خواب · مبله تا ۸۰۰ €",checked:"بررسی",showHidden:"نمایش خانه‌های پنهان",hideNo:"پنهان کردن ردشده‌ها",settings:"تنظیمات پیام",signed:"امضا",phone:"شماره‌ی تو (به پیام اضافه می‌شود)",
  foot:"هر ۳ ساعت خودکار بررسی می‌شود. پیام به صاحبخانه‌ها ایتالیایی است.",empty:"فعلاً خانه‌ی مناسبی نیست. موارد جدید خودشان اینجا می‌آیند.",loadErr:"لیست باز نشد.",loading:"در حال بارگذاری…",
  open:"دیدن آگهی",call:"تماس",copy:"کپی پیام",copied:"کپی شد ✓",msgBtn:"پیام",markSent:"پیام دادم",notUs:"به درد ما نمی‌خورد",more:"جزئیات و پیام",msgTitle:"پیام آماده (ایتالیایی)",desc:"توضیحات",noPic:"این آگهی عکس ندارد",
- rent:"اجاره",fees:"شارژ",bath:"حمام",m2:"متر",bed1:"۱ خواب",bed2:"۲ خواب",from:"از",newToday:"جدید",over:"بالای بودجه",above:"بالای حد ایده‌آل",feesUnknown:"شارژ نامعلوم",pets:"حیوان مجاز",askCat:"درباره‌ی گربه بپرس",part:"نیمه‌مبله",sent:"پیام داده شد",
+ rent:"اجاره",fees:"شارژ",bath:"حمام",m2:"متر",bed1:"۱ خواب",bed2:"۲ خواب",from:"از",newToday:"جدید",over:"بالای بودجه",above:"بالای حد ایده‌آل",feesUnknown:"شارژ نامعلوم",pets:"حیوان مجاز",askCat:"درباره‌ی گربه بپرس",part:"نیمه‌مبله",sent:"پیام داده شد",emailed:"ایمیل رفت",replied:"جواب داد",
  why:{"Padova sud area":"جنوب پادووا","free in time":"به‌موقع خالی","2 bathrooms":"۲ حمام","parking":"پارکینگ","private, no agency fee":"بدون کمیسیون"},
  tip:"نصب روی آیفون: پایین صفحه دکمه‌ی Share ⬆︎ را بزن، بعد «Add to Home Screen»."},
 it:{title:"Casa Padova",rules:"giorni al 15 feb · 1–2 camere · arredato ≤ 800 €",checked:"controllato",showHidden:"Mostra nascosti",hideNo:"Nascondi scartati",settings:"Impostazioni messaggio",signed:"Firma",phone:"Il tuo telefono (aggiunto ai messaggi)",
  foot:"Controllato automaticamente ogni 3 ore. I messaggi ai proprietari sono in italiano.",empty:"Nessun appartamento adatto per ora. I nuovi compaiono qui da soli.",loadErr:"Impossibile caricare la lista.",loading:"Caricamento…",
  open:"Apri annuncio",call:"Chiama",copy:"Copia messaggio",copied:"Copiato ✓",msgBtn:"Messaggio",markSent:"Segna contattato",notUs:"Non fa per noi",more:"Dettagli e messaggio",msgTitle:"Messaggio",desc:"Descrizione",noPic:"Nessuna foto",
- rent:"affitto",fees:"spese",bath:"bagno",m2:"m²",bed1:"1 camera",bed2:"2 camere",from:"da",newToday:"nuovo",over:"sopra budget",above:"sopra ideale",feesUnknown:"spese da chiedere",pets:"animali ammessi",askCat:"chiedere per il gatto",part:"parz. arredato",sent:"contattato",
+ rent:"affitto",fees:"spese",bath:"bagno",m2:"m²",bed1:"1 camera",bed2:"2 camere",from:"da",newToday:"nuovo",over:"sopra budget",above:"sopra ideale",feesUnknown:"spese da chiedere",pets:"animali ammessi",askCat:"chiedere per il gatto",part:"parz. arredato",sent:"contattato",emailed:"email inviata",replied:"ha risposto",
  why:{"Padova sud area":"Padova sud","free in time":"libero in tempo","2 bathrooms":"2 bagni","parking":"posto auto","private, no agency fee":"senza agenzia"},
  tip:"Installa su iPhone: tocca Condividi ⬆︎ e poi “Aggiungi a Home”."}};
 const $=id=>document.getElementById(id);
@@ -115,7 +115,7 @@ const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}
 const t=new Date(),today=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");
 $("days").textContent=Math.max(0,Math.ceil((new Date(2027,1,15)-new Date(t.getFullYear(),t.getMonth(),t.getDate()))/864e5));
 let lang=ls.get("hh-lang",/^fa/.test(navigator.language)?"fa":/^it/.test(navigator.language)?"it":"en");
-let mark=ls.get("hh-mark",{}),all=[],showAll=false,data=null,lastJson="";
+let mark=ls.get("hh-mark",{}),mailed={},all=[],showAll=false,data=null,lastJson="";
 const me=ls.get("hh-me2",{sig:"Massimiliano Bertin",tel:""});
 $("sig").value=me.sig;$("tel").value=me.tel;
 for(const k of["sig","tel"])$(k).oninput=()=>{me[k]=$(k).value;ls.set("hh-me2",me);render()};
@@ -159,7 +159,8 @@ function render(){
       l.furnished==="partial"?`<span class="tag w">${x.part}</span>`:"",
       l.cat==="ok"?`<span class="tag">${x.pets}</span>`:"",
       ...(l.why||[]).filter(w=>x.why[w]).slice(0,2).map(w=>`<span class="tag">${esc(x.why[w])}</span>`),
-      st==="sent"?`<span class="tag w">${x.sent}</span>`:""].join("");
+      st==="sent"?`<span class="tag w">${x.sent}</span>`:"",
+      mailed[l.id]?.reply?`<span class="tag">${x.replied}</span>`:mailed[l.id]?`<span class="tag w">${x.emailed} <span class="ltr">${esc(mailed[l.id].sent.slice(5))}</span></span>`:""].join("");
     const det=[l.m2&&l.m2+" "+x.m2,+l.beds===1?x.bed1:+l.beds>=2?x.bed2:"",l.baths&&l.baths+" "+x.bath,l.available&&l.available!=="ask"&&l.available].filter(Boolean).map(esc).join(" · ");
     const price=l.rent&&l.fees!=null?`${l.rent} ${x.rent} + ${l.fees} ${x.fees}`:l.rent?`${l.rent} ${x.rent} · ${x.feesUnknown}`:"";
     const main=mobile?`<a class="btn wa" href="https://wa.me/39${tel}?text=${encodeURIComponent(m)}" target="_blank" rel="noopener" data-sent="${esc(l.id)}">WhatsApp</a>`
@@ -207,8 +208,9 @@ async function load(){
     if(!document.querySelector("#list details[open]"))render();}
   catch(e){if(!data)$("chk").textContent=L().loadErr}
 }
-applyLang();load();
-setInterval(load,5*60*1000);
+async function loadMail(){try{const r=await fetch("contacted.json?"+Date.now(),{cache:"no-store"});const j=await r.json();mailed={};for(const c of j.contacted||[])mailed[c.id]=c;render()}catch(e){}}
+applyLang();load();loadMail();
+setInterval(()=>{load();loadMail()},5*60*1000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
 }
 </script>

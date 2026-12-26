@@ -1,0 +1,75 @@
+{
+ "note": "Landlord emails sent from Shabnaz's Gmail. One reminder after 3 days without reply. Kept by the scheduled email run.",
+ "contacted": [
+  {
+   "id": "mioaffitto-8641032",
+   "to": "ag.este@professionecasa.it",
+   "thread": "1a2b4a67ddbf8ce8",
+   "sent": "2026-12-27",
+   "reminder": null,
+   "reply": null
+  },
+  {
+   "id": "mioaffitto-8602722",
+   "to": "ag.montagnana@professionecasa.it",
+   "thread": "1a2b4a67f6d9247d",
+   "sent": "2026-12-27",
+   "reminder": null,
+   "reply": null
+  },
+  {
+   "id": "mioaffitto-8703019",
+   "to": "info@agenziaiportici.com",
+   "thread": "1a2b4a68068d8589",
+   "sent": "2026-12-27",
+   "reminder": null,
+   "reply": null
+  },
+  {
+   "id": "mioaffitto-8703018",
+   "to": "info@agenziaiportici.com",
+   "thread": "1a2b4a68068d8589",
+   "sent": "2026-12-27",
+   "reminder": null,
+   "reply": null
+  },
+  {
+   "id": "mioaffitto-8672264",
+   "to": "info@agenziaiportici.com",
+   "thread": "1a2b4a68068d8589",
+   "sent": "2026-12-27",
+   "reminder": null,
+   "reply": null
+  },
+  {
+   "id": "mioaffitto-8672731",
+   "to": "info@agenziaiportici.com",
+   "thread": "1a2b4a68068d8589",
+   "sent": "2026-12-27",
+   "reminder": null,
+   "reply": null
+  },
+  {
+   "id": "mioaffitto-8639645",
+   "to": "info@eurduomo.it",
+   "thread": "1a2b4a684368e835",
+   "sent": "2026-12-27",
+   "reminder": null,
+   "reply": null
+  },
+  {
+   "id": "mioaffitto-8678187",
+   "to": "info@dicasaimmobiliare.it",
+   "thread": "1a2b4a68978e11e1",
+   "sent": "2026-12-27",
+   "reminder": null,
+   "reply": null
+  }
+ ],
+ "no_email": {
+  "Studioruzza": "",
+  "La Casa Degli Affitti": "",
+  "Arcobaleno Consulenti Immobiliari": "",
+  "ACCORDARE Immobiliare": ""
+ }
+}
