@@ -23,7 +23,9 @@
    "thread": "1a2b4a68068d8589",
    "sent": "2026-12-27",
    "reminder": null,
-   "reply": null
+   "reply": null,
+   "auto_reply": "office closed for holidays 23/12/2026 to 03/01/2027",
+   "reminder_after": "2027-01-05"
   },
   {
    "id": "mioaffitto-8703018",
@@ -31,7 +33,9 @@
    "thread": "1a2b4a68068d8589",
    "sent": "2026-12-27",
    "reminder": null,
-   "reply": null
+   "reply": null,
+   "auto_reply": "office closed for holidays 23/12/2026 to 03/01/2027",
+   "reminder_after": "2027-01-05"
   },
   {
    "id": "mioaffitto-8672264",
@@ -39,7 +43,9 @@
    "thread": "1a2b4a68068d8589",
    "sent": "2026-12-27",
    "reminder": null,
-   "reply": null
+   "reply": null,
+   "auto_reply": "office closed for holidays 23/12/2026 to 03/01/2027",
+   "reminder_after": "2027-01-05"
   },
   {
    "id": "mioaffitto-8672731",
@@ -47,7 +53,9 @@
    "thread": "1a2b4a68068d8589",
    "sent": "2026-12-27",
    "reminder": null,
-   "reply": null
+   "reply": null,
+   "auto_reply": "office closed for holidays 23/12/2026 to 03/01/2027",
+   "reminder_after": "2027-01-05"
   },
   {
    "id": "mioaffitto-8639645",
@@ -67,9 +75,11 @@
   }
  ],
  "no_email": {
-  "Studioruzza": "",
-  "La Casa Degli Affitti": "",
-  "Arcobaleno Consulenti Immobiliari": "",
-  "ACCORDARE Immobiliare": ""
+  "immobiliare-135683665": "ACCORDARE Immobiliare",
+  "immobiliare-134351165": "private owner (immobiliare site only)",
+  "mioaffitto-7615487": "private, site form only",
+  "mioaffitto-8690054": "Studioruzza",
+  "mioaffitto-8672061": "La Casa Degli Affitti",
+  "mioaffitto-7842743": "Arcobaleno Consulenti Immobiliari (phone 0429536805)"
  }
 }
