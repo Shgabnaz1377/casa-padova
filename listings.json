@@ -1,6 +1,6 @@
 {
-  "checked": "28 Dec 13:25",
-  "summary": "nothing new · mioaffitto 150 seen, 6 opened, immobiliare blocked",
+  "checked": "28 Dec 23:58",
+  "summary": "1 new · mioaffitto 150 seen, 7 opened, immobiliare blocked",
   "listings": [
     {
       "id": "immobiliare-135648443",
@@ -534,6 +534,49 @@
       "status": "new",
       "source": "auto",
       "score": 10,
+      "why": [
+        "in ideal budget",
+        "free in time",
+        "fees unknown"
+      ]
+    },
+    {
+      "id": "mioaffitto-8712843",
+      "zone": "Ospedaletto Euganeo – Centro – Via Roma Est",
+      "total": 550,
+      "rent": 550,
+      "fees": null,
+      "m2": 60,
+      "beds": 1,
+      "baths": 1,
+      "furnished": "full",
+      "cat": "ask",
+      "available": "Disponibilità Immediata",
+      "contact": "Arcobaleno Consulenti Immobiliari",
+      "phone": "",
+      "desc": "Proponiamo in affitto un accogliente appartamento bilocale al piano terra situato nel cuore di Ospedaletto Euganeo, ideale per chi cerca comfort e praticità in una zona tranquilla ma ben servita. L'immobile si presenta completamente arredato con gusto moderno: la cucina open space è dotata di elettrodomestici (forno, piano cottura a gas), mobili colorati e ampi pensili che garantiscono spazio contenitivo. La zona giorno comprende anche un comodo divano, perfetto per momenti di relax o convivialità. Il tavolo da pranzo centrale valorizza l'ambiente rendendolo luminoso grazie alla porta finestra che dà accesso ad un terrazzo esterno esclusivo. Proseguendo troverai un corridoio che ti accompagnerà ad un ampia camera da letto e ad un bagno finestrato. La posizione strategica permette di raggiungere facilmente tutti i principali servizi del paese  supermercati, scuole, farmacia  oltre ad essere ottimamente collegata alle vie principali verso Este e Monselice. Soluzione ideale sia per single che giovani coppie! Contattaci subito per fissare una visita senza impegno presso la nostra agenzia! Contatti: Studio: 0429 17 60 802 Matteo: 348 57 92 747 Luca: 346 02 45 317",
+      "photos": [
+        "https://images.mioaffitto.it/viviendas/325/717/8712843-325717857_or.jpg",
+        "https://images.mioaffitto.it/viviendas/325/717/8712843-325717858_or.jpg",
+        "https://images.mioaffitto.it/viviendas/325/717/8712843-325717859_or.jpg",
+        "https://images.mioaffitto.it/viviendas/325/717/8712843-325717860_or.jpg",
+        "https://images.mioaffitto.it/viviendas/325/717/8712843-325717861_or.jpg",
+        "https://images.mioaffitto.it/viviendas/325/717/8712843-325717862_or.jpg",
+        "https://images.mioaffitto.it/viviendas/325/717/8712843-325717863_or.jpg",
+        "https://images.mioaffitto.it/viviendas/325/717/8712843-325717864_or.jpg",
+        "https://images.mioaffitto.it/viviendas/325/717/8712843-325717865_or.jpg",
+        "https://images.mioaffitto.it/viviendas/325/717/8712843-325717866_or.jpg",
+        "https://images.mioaffitto.it/viviendas/325/717/8712843-325717867_or.jpg",
+        "https://images.mioaffitto.it/viviendas/325/717/8712843-325717868_or.jpg",
+        "https://images.mioaffitto.it/viviendas/325/717/8712843-325717869_or.jpg",
+        "https://images.mioaffitto.it/viviendas/325/717/8712843-325717870_or.jpg",
+        "https://images.mioaffitto.it/viviendas/325/717/8712843-325717871_or.jpg"
+      ],
+      "url": "https://www.mioaffitto.it/affitto_appartamento_ospedaletto-euganeo/bilocale-arredato-con-terrazzo-centro_8712843.html",
+      "found": "2026-12-28",
+      "status": "new",
+      "source": "auto",
+      "score": 14,
       "why": [
         "in ideal budget",
         "free in time",
