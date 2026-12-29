@@ -1,6 +1,6 @@
 {
-  "checked": "28 Dec 23:58",
-  "summary": "1 new · mioaffitto 150 seen, 7 opened, immobiliare blocked",
+  "checked": "29 Dec 08:39",
+  "summary": "1 new · mioaffitto 150 seen, 8 opened, immobiliare blocked",
   "listings": [
     {
       "id": "immobiliare-135648443",
@@ -581,6 +581,47 @@
         "in ideal budget",
         "free in time",
         "fees unknown"
+      ]
+    },
+    {
+      "id": "mioaffitto-8713675",
+      "zone": "Cadoneghe – Mejaniga",
+      "total": 570,
+      "rent": 540,
+      "fees": 30,
+      "m2": 57,
+      "beds": 1,
+      "baths": 1,
+      "furnished": "full",
+      "cat": "ask",
+      "available": "Disponibilità Immediata",
+      "contact": "Iad Patavium Group - Marzio Cappellesso",
+      "phone": "",
+      "desc": "Primo contato via email gentilmente con indicazione delle referenze e delle proprie esigenze Cadoneghe, via Trieste  Appartamento completamente arredato con ampio poggiolo, libero a gennaio! In via Trieste a Cadoneghe, proponiamo in affitto un appartamento completamente arredato, al primo piano di un piccolo condominio, a breve distanza dalla fermata dei mezzi pubblici, in pieno centro! Labitazione è composta da ingresso, soggiorno-pranzo con angolo cottura, camera e bagno. Gli interni misurano circa 49 m² e dal soggiorno si accede a un ampio poggiolo di circa 23 m². Canone mensile di 540, con contratto a canone concordato 2000 di deposito cauzionale si cerca un inquilino under 36 Posto auto assente Classe energetica d primo contatto via e-mail gentilmente con indicazione delle referenze e delle proprie esigenze",
+      "photos": [
+        "https://images.mioaffitto.it/viviendas/325/817/8713675-325817431_or.jpg",
+        "https://images.mioaffitto.it/viviendas/325/817/8713675-325817432_or.jpg",
+        "https://images.mioaffitto.it/viviendas/325/817/8713675-325817433_or.jpg",
+        "https://images.mioaffitto.it/viviendas/325/817/8713675-325817434_or.jpg",
+        "https://images.mioaffitto.it/viviendas/325/817/8713675-325817435_or.jpg",
+        "https://images.mioaffitto.it/viviendas/325/817/8713675-325817436_or.jpg",
+        "https://images.mioaffitto.it/viviendas/325/817/8713675-325817437_or.jpg",
+        "https://images.mioaffitto.it/viviendas/325/817/8713675-325817438_or.jpg",
+        "https://images.mioaffitto.it/viviendas/325/817/8713675-325817439_or.jpg",
+        "https://images.mioaffitto.it/viviendas/325/817/8713675-325817440_or.jpg",
+        "https://images.mioaffitto.it/viviendas/325/817/8713675-325817441_or.jpg",
+        "https://images.mioaffitto.it/viviendas/325/817/8713675-325817443_or.jpg",
+        "https://images.mioaffitto.it/viviendas/325/817/8713675-325817450_or.jpg"
+      ],
+      "url": "https://www.mioaffitto.it/affitto_appartamento_cadoneghe/bilocale-arredato-mejaniga_8713675.html",
+      "found": "2026-12-29",
+      "status": "new",
+      "source": "auto",
+      "score": 14.2,
+      "why": [
+        "in ideal budget",
+        "free in time",
+        "parking"
       ]
     }
   ]
