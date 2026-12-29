@@ -1,6 +1,6 @@
 {
-  "checked": "29 Dec 18:31",
-  "summary": "nothing new · mioaffitto 150 seen, 5 opened, immobiliare blocked",
+  "checked": "30 Dec 00:55",
+  "summary": "nothing new · mioaffitto 150 seen, 7 opened, 1 removed, immobiliare blocked",
   "listings": [
     {
       "id": "immobiliare-135648443",
@@ -615,14 +615,15 @@
       ],
       "url": "https://www.mioaffitto.it/affitto_appartamento_cadoneghe/bilocale-arredato-mejaniga_8713675.html",
       "found": "2026-12-29",
-      "status": "new",
+      "status": "gone",
       "source": "auto",
       "score": 14.2,
       "why": [
         "in ideal budget",
         "free in time",
         "parking"
-      ]
+      ],
+      "gone": "2026-12-30"
     }
   ]
 }
