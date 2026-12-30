@@ -531,14 +531,15 @@
       ],
       "url": "https://www.mioaffitto.it/affitto_appartamento_este/bilocale-arredato-centro-storico_8678187.html",
       "found": "2026-12-25",
-      "status": "new",
+      "status": "gone",
       "source": "auto",
       "score": 10,
       "why": [
         "in ideal budget",
         "free in time",
         "fees unknown"
-      ]
+      ],
+      "gone": "2026-12-30"
     },
     {
       "id": "mioaffitto-8712843",
