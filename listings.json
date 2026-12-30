@@ -1,6 +1,6 @@
 {
-  "checked": "30 Dec 00:55",
-  "summary": "nothing new · mioaffitto 150 seen, 7 opened, 1 removed, immobiliare blocked",
+  "checked": "30 Dec 08:15",
+  "summary": "1 new · mioaffitto 150 seen, 7 opened, immobiliare blocked",
   "listings": [
     {
       "id": "immobiliare-135648443",
@@ -624,6 +624,45 @@
         "parking"
       ],
       "gone": "2026-12-30"
+    },
+    {
+      "id": "mioaffitto-8708205",
+      "zone": "Agna – Centro – Via Roma",
+      "total": 560,
+      "rent": 550,
+      "fees": 10,
+      "m2": 71,
+      "beds": 2,
+      "baths": 1,
+      "furnished": "full",
+      "cat": "ask",
+      "available": "Disponibilità Immediata",
+      "contact": "Empire Real Estate",
+      "phone": "",
+      "desc": "Annuncio rivolto esclusivamente a coppie con entrambi assunti a tempo indeterminato. Scoprite il vostro nuovo nido nel cuore di Agna! Proponiamo in affitto un elegante appartamento trilocale situato al piano terra di una palazzina composta da sole 10 unità, perfetto per coppie con contratto a tempo indeterminato. Con una superficie di 71 mq, questo accogliente immobile si compone di un luminoso soggiorno-cottura che si affaccia su un grazioso terrazzo, ideale per momenti di relax all'aperto. Un disimpegno ben strutturato conduce al bagno dotato di vasca e attacco lavatrice, rendendo la vita quotidiana più comoda. La camera matrimoniale offre accesso diretto al terrazzo mentre la cameretta singola è funzionale e pratica; l'accesso al giardino privato avviene proprio tramite quest'ultima. Il giardino rappresenta uno spazio esclusivo dove poter godere della tranquillità e del verde circostante. Inoltre, l'appartamento include un garage spazioso nell'interrato, con oltre 35 mq disponibili per le vostre necessità. L'immobile viene consegnato arredato: troverete una cucina completa con tavolo e sedie, lavastoviglie inclusa, condizionatore per i caldi mesi estivi e arredi nella camera matrimoniale insieme a un armadio nella cameretta. Situata in zona centrale ad Agna, questa proprietà vi permetterà di vivere comodamente vicino ai servizi essenziali come negozi alimentari, ristoranti e trasporti pubblici. Se siete interessati a scoprire ulteriormente questa opportunità unica non esit",
+      "photos": [
+        "https://images.mioaffitto.it/viviendas/325/292/8708205-325292370_or.jpg",
+        "https://images.mioaffitto.it/viviendas/325/292/8708205-325292371_or.jpg",
+        "https://images.mioaffitto.it/viviendas/325/292/8708205-325292372_or.jpg",
+        "https://images.mioaffitto.it/viviendas/325/292/8708205-325292373_or.jpg",
+        "https://images.mioaffitto.it/viviendas/325/292/8708205-325292374_or.jpg",
+        "https://images.mioaffitto.it/viviendas/325/292/8708205-325292375_or.jpg",
+        "https://images.mioaffitto.it/viviendas/325/292/8708205-325292376_or.jpg",
+        "https://images.mioaffitto.it/viviendas/325/292/8708205-325292377_or.jpg",
+        "https://images.mioaffitto.it/viviendas/325/292/8708205-325292378_or.jpg",
+        "https://images.mioaffitto.it/viviendas/325/292/8708205-325292379_or.jpg"
+      ],
+      "url": "https://www.mioaffitto.it/affitto_appartamento_agna/appartamento-arredato-con-terrazzo-centro_8708205.html",
+      "found": "2026-12-30",
+      "status": "new",
+      "source": "auto",
+      "score": 17.6,
+      "why": [
+        "in ideal budget",
+        "free in time",
+        "2 bedrooms",
+        "parking"
+      ]
     }
   ]
 }
