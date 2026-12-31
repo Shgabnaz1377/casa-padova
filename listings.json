@@ -1,6 +1,6 @@
 {
-  "checked": "31 Dec 18:29",
-  "summary": "nothing new · mioaffitto 150 seen, 6 opened, immobiliare blocked",
+  "checked": "1 Jan 00:53",
+  "summary": "1 new · mioaffitto 150 seen, 8 opened, immobiliare blocked",
   "listings": [
     {
       "id": "immobiliare-135648443",
@@ -663,6 +663,42 @@
         "free in time",
         "2 bedrooms",
         "parking"
+      ]
+    },
+    {
+      "id": "mioaffitto-8355406",
+      "zone": "Este – Centro Storico – Via Principe Umberto",
+      "total": 600,
+      "rent": 600,
+      "fees": null,
+      "m2": 70,
+      "beds": 1,
+      "baths": 1,
+      "furnished": "full",
+      "cat": "ask",
+      "available": "Disponibilità Immediata",
+      "contact": "La Casa Degli Affitti",
+      "phone": "",
+      "desc": "In un elegante palazzetto nel Centro Storico di Este, proponiamo in affitto appartamento al secondo piano. L'immobile si compone di ampio e luminoso soggiorno open-space con angolo cottura; un comodo disimpegno conduce al reparto notte con bagno, ripostiglio e camera matrimoniale. Data la sua posizione centralissima, l'unità si trova in prossimità dei principali servizi e permette di poter godere pienamente della vita della cittadina Atestina. L'immobile verrà locato completamente arredato, libera da Dicembre 2026. Proposta interessante! Per informazioni contattare l'agenzia obiettivo casa di Este la casa degli affitti Via Principe Umberto 31 a al numero 0429. 604299 oppure ad",
+      "photos": [
+        "https://images.mioaffitto.it/viviendas/307/766/8355406-307766820_or.jpg",
+        "https://images.mioaffitto.it/viviendas/307/766/8355406-307766823_or.jpg",
+        "https://images.mioaffitto.it/viviendas/307/766/8355406-307766828_or.jpg",
+        "https://images.mioaffitto.it/viviendas/307/766/8355406-307766833_or.jpg",
+        "https://images.mioaffitto.it/viviendas/307/766/8355406-307766834_or.jpg",
+        "https://images.mioaffitto.it/viviendas/307/766/8355406-307766837_or.jpg",
+        "https://images.mioaffitto.it/viviendas/307/766/8355406-307766847_or.jpg",
+        "https://images.mioaffitto.it/viviendas/307/766/8355406-307766850_or.jpg"
+      ],
+      "url": "https://www.mioaffitto.it/affitto_appartamento_este/bilocale-arredato-centro-storico_8355406.html",
+      "found": "2027-01-01",
+      "status": "new",
+      "source": "auto",
+      "score": 12,
+      "why": [
+        "in ideal budget",
+        "free in time",
+        "fees unknown"
       ]
     }
   ]
